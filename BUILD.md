@@ -16,7 +16,7 @@ python -m pip install -r tools/requirements-content.txt
 python tools/prepare_music.py
 ```
 
-The second command generates missing soundtrack files and validates all 12 against the canonical hash manifest for the current operating system. Small floating-point differences between Windows and Linux are tracked in separate manifests; this keeps verification strict without treating a cross-platform build as an unverified success. Android preBuild also calls this step; override the Python executable with -PpythonExecutable=/absolute/path/to/python if needed.
+The second command generates missing soundtrack files and validates all 12 for PCM format, exact duration, distinct content, bounded peak/RMS, low DC offset and continuous loop boundaries. `tools/music-sha256.json` preserves the original build-206 reference hashes; floating-point audio rendering can differ in the least significant samples across CPUs, so builds validate audio properties instead of requiring byte-identical WAV files. Android preBuild also calls this step; override the Python executable with -PpythonExecutable=/absolute/path/to/python if needed.
 
 ## Build an evaluation APK
 
@@ -46,4 +46,4 @@ Set up private signing/release.properties and myket.properties from the examples
 
 Replace YOUR_NEXT_VERSION_CODE with a verified integer before running. A foreign-store launch needs its own billing, store metadata and platform compliance work. Some older helper scripts and historical documents still use build-205 output filenames; the wrapper commands above avoid relying on those names.
 
-The existing local signed APK, original project archive and exact build-206 report are the reference delivery artifacts. This setup has been checked through compilation, unit tests, debug lint and exact soundtrack regeneration; it is not a new full device certification.
+The existing local signed APK, original project archive and build-206 report are the reference delivery artifacts. This setup has been checked through compilation, unit tests, debug lint and soundtrack format/quality validation; it is not a new full device certification.

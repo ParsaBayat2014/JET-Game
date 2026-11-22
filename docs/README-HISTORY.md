@@ -27,14 +27,14 @@ Native Android arcade game in Persian and English. VersionName remains **2.0.0**
 
 ## First clone: prepare generated soundtrack
 
-The 12 original WAV tracks (241 MB) are deliberately not stored in Git. Their complete deterministic generator is included. All 12 regenerated files were verified byte-for-byte against the original build 206. Use Python 3.11:
+The 12 original WAV tracks (241 MB) are deliberately not stored in Git. Their procedural generator is included. The original build-206 hashes were matched on the Windows preparation machine; low PCM bits can differ across CPU math implementations, so current builds validate audio format and quality bounds instead of requiring cross-platform byte identity. Use Python 3.11:
 
 ```powershell
 python -m pip install -r tools/requirements-content.txt
 python tools/prepare_music.py
 ```
 
-Android builds also run the checksum-checked preparation step automatically. If needed, pass `-PpythonExecutable=/absolute/path/to/python` to Gradle. Install dependencies first; generated files remain ignored by Git. Gameplay and audio content are unchanged.
+Android builds also run the audio-validation preparation step automatically. If needed, pass `-PpythonExecutable=/absolute/path/to/python` to Gradle. Install dependencies first; generated files remain ignored by Git. Gameplay and audio content are unchanged.
 
 ## Build
 

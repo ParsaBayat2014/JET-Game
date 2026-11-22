@@ -1,5 +1,6 @@
 """Original JET Worlds art and soundtrack content; CC0-1.0.
-Reproducible: python tools/generate_expansion_content.py (numpy + Pillow).
+Procedural generation: python tools/generate_expansion_content.py (numpy + Pillow).
+PCM may differ in low bits across CPU math implementations; validators check audio format and quality bounds.
 No third-party media, sampled audio, downloads, or placeholder padding.
 """
 from pathlib import Path

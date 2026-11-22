@@ -22,7 +22,7 @@ Maintainer and program-review context is documented in [docs/MAINTAINER-CASE.md]
 
 - Native Java game with GLES2/Canvas rendering, 48 campaign stages and local multiplayer.
 - Source, unit tests, Android build scripts, world images, effects and license files.
-- Complete soundtrack generator and SHA-256 manifest. Generated WAV output is ignored by Git; all 12 tracks were verified against the original build-206 files.
+- Complete soundtrack generator and original SHA-256 reference manifest. Generated WAV output is ignored by Git; every build validates all 12 tracks for format, duration, safe levels and seamless loop boundaries.
 - [Build instructions](BUILD.md) and the [build-206 QA report](docs/QA-STORE206.md).
 
 128 unit tests and debug lint passed during GitHub preparation. No revenue, active-user or installation metrics are claimed. Real purchases and two-physical-phone multiplayer remain unverified. Version-3 functionality is not included.
