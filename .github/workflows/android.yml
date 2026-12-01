@@ -36,14 +36,14 @@ jobs:
       - name: Build preview APK
         run: ./gradlew :app:assemblePreview --no-daemon
       - name: Upload preview APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: jet-preview-apk
           path: app/build/outputs/apk/preview/*.apk
           if-no-files-found: error
       - name: Upload test and lint reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: android-verification-reports
           path: |
